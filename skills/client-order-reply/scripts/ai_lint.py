@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """给客户的回复做 AI 味体检。
-用法  python3 ai_lint.py "回复内容" [--client "客户这条"] [--prev "上一条"] [--prev "上上条"]
+用法  python3 ai_lint.py "回复内容" [--client "客户这条"] [--prev "上一条"] [--prev "上上条"] [--save]\n      定稿发出后加 --save 记入历史，之后每次自动和最近 8 条比句首与开头
       echo 回复 | python3 ai_lint.py
 只是提示，不是判决。报出来的地方自己读一遍再决定怎么改。"""
 import re
@@ -21,6 +21,18 @@ while "--prev" in args:
     del args[k:k + 2]
 text = (" ".join(args) if args else sys.stdin.read()).strip()
 prev = [p.strip() for p in prev if p.strip()]
+# 历史自动比对（用户 2026-12-02 句式不能重复）：没传 --prev 也拿最近 8 条发过的回复比
+import os
+save = "--save" in args
+if save:
+    args.remove("--save")
+    text = (" ".join(args) if args else sys.stdin.read()).strip()
+HIST = os.path.expanduser(os.environ.get("COR_HIST", "~/.cache/client-order-reply/history.txt"))
+hist = []
+if os.path.exists(HIST):
+    hist = [l.strip() for l in open(HIST, encoding="utf-8") if l.strip()][-8:]
+if not prev:
+    prev = hist[-3:]
 hits = []
 
 
@@ -268,7 +280,28 @@ bw=[w for w in ["回头想了","回头看了","仔细想了想","想了一下","
 if bw:
     flag("必改", "卑微或暴露改口 "+" ".join(bw)+"，直接用 我这边用… 说新方案和理由，不认错不复盘")
 
+# 句首框架重复（用户 2026-12-02）：一条里句首撞，和最近发过的句首撞，都像机器
+def heads(t):
+    return [x[:3] for x in re.split(r"[。？]", t) if len(x) >= 3]
+hd = heads(text)
+dup_in = sorted({h for h in hd if hd.count(h) > 1})
+if dup_in:
+    flag("留意", "这一条里几句的开头一样 " + " ".join(dup_in) + "，换掉一个")
+old = set()
+for p in prev + hist:
+    old.update(heads(p))
+dup_old = [h for h in dict.fromkeys(hd[1:]) if h in old and h != hd[0]]
+if hd and hd[0] in old:
+    flag("必改", "第一句开头 " + hd[0] + " 最近几条用过，开头别固定成一个万能句")
+if dup_old:
+    flag("留意", "句首 " + " ".join(dup_old) + " 最近几条也这么起句，是专有名词就放过，是套路句就换")
+
 if not hits:
     print("没查出明显 AI 味。机器查不出语气，最后自己念一遍，像不像本人在手机上打的。")
 for level, msg in hits:
     print(f"[{level}] {msg}")
+if save:
+    os.makedirs(os.path.dirname(HIST), exist_ok=True)
+    with open(HIST, "a", encoding="utf-8") as f:
+        f.write(text.replace("\n", " ") + "\n")
+    print("已记入历史，下次自动比对")
