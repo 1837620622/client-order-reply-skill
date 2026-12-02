@@ -224,6 +224,12 @@ pz=[w for w in ["需要注意","值得注意","问题在于","关键在于","难
 if pz:
     flag("留意", "旁观批注腔 "+" ".join(pz)+"，像在写审稿意见，换成自己当面怎么想的，谁怕什么于是怎么做")
 
+# 习惯性反问收尾（用户 2026-12-02）
+tail=re.split(r"(?<=[。？])", text.strip())
+tail=[t for t in tail if t.strip()]
+if tail and re.search(r"(你看呢|你觉得呢|要不要|可以吗|行吗|好吗|怎么样|如何|咋样|对吧|是吧|您看)[？。]?$", tail[-1].strip()):
+    flag("必改", "结尾习惯性反问 "+tail[-1].strip()[-8:]+"，该答就答完，用答案或我自己的动作收，只有缺了没法做的那项才问")
+
 if not hits:
     print("没查出明显 AI 味。机器查不出语气，最后自己念一遍，像不像本人在手机上打的。")
 for level, msg in hits:
