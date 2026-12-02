@@ -230,6 +230,31 @@ tail=[t for t in tail if t.strip()]
 if tail and re.search(r"(你看呢|你觉得呢|要不要|可以吗|行吗|好吗|怎么样|如何|咋样|对吧|是吧|您看)[？。]?$", tail[-1].strip()):
     flag("必改", "结尾习惯性反问 "+tail[-1].strip()[-8:]+"，该答就答完，用答案或我自己的动作收，只有缺了没法做的那项才问")
 
+# 第一句挂钩子（用户 2026-12-02）：带 --client 时，第一句要和客户最后一句有共同的词
+if client.strip():
+    def grams(t):
+        t=re.sub(r"\s","",t)
+        g=set(re.findall(r"[A-Za-z0-9]{2,}",t))
+        han=re.sub(r"[^\u4e00-\u9fff]","",t)
+        stop=set("我你他她的了是在有就也都这那个吗呢吧啊哈嗯不要还和与")
+        for i in range(len(han)-1):
+            b=han[i:i+2]
+            if not (b[0] in stop and b[1] in stop):
+                g.add(b)
+        return g
+    csents=[x for x in re.split(r"[。？！?!\n]", client) if x.strip()]
+    rsents=[x for x in re.split(r"[。？]", text) if x.strip()]
+    if csents and rsents and len(client)>12:
+        r0=rsents[0].strip(); ctail="".join(csents[-2:])
+        stopc=set("我你他她的了是在有就也都这那个吗呢吧啊哈嗯不要还和与一")
+        shared=set(c for c in r0 if "\u4e00"<=c<="\u9fff" and c not in stopc) & set(ctail)
+        if not re.match(r"^(那|这|对|嗯|哦|噢|行|啊)", r0) and not (grams(r0) & grams(ctail)) and len(shared)<2:
+            flag("留意", "第一句没挂上客户最后说的那件，客户的疑问，担心，数字或名词拿一个过来接")
+if re.match(r"^(关于|针对)?你(刚才|刚刚)?(提到|说|讲)的", text.strip()) or text.strip().startswith("关于"):
+    flag("必改", "开头在复述客户的话，关于你提到的 你说的这个，直接说那件事本身")
+if text.count("。")+text.count("？")>=3 and len(re.findall(r"(还有|另外|再一个|再就是)", text))>=2:
+    flag("留意", "一条里回了三件以上，只挑他问的和他担心的那一两件，其余拆条或删")
+
 if not hits:
     print("没查出明显 AI 味。机器查不出语气，最后自己念一遍，像不像本人在手机上打的。")
 for level, msg in hits:
