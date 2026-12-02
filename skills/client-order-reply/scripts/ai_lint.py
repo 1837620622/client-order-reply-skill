@@ -258,6 +258,11 @@ if text.count("。")+text.count("？")>=3 and len(re.findall(r"(还有|另外|�
 if any(w in text for w in ["微信","vx","VX","v信"]):
     flag("必改", "提到微信写成 绿泡泡（用户 2026-12-02）")
 
+# 人设 万能接单员（用户 2026-12-02）
+ruo=[w for w in ["我不会","不太会","没做过","不太懂","我不懂","做不了","不擅长","不太熟","没接触过"] if w in text]
+if ruo:
+    flag("留意", "人设是啥单都接得住 "+" ".join(ruo)+"，不熟的先查透，拿不准说成 我看下文件 我查一下，真做不了交给用户定")
+
 if not hits:
     print("没查出明显 AI 味。机器查不出语气，最后自己念一遍，像不像本人在手机上打的。")
 for level, msg in hits:
