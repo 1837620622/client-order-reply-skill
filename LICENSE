@@ -1,22 +1,21 @@
-PROPRIETARY — AUTHOR USE ONLY / 专有权利声明，仅限作者本人授权使用
+MIT License
 
-Copyright (c) 2026 Chuankang Kk (传康Kk). All rights reserved.
-Effective date: 25 December 2026.
+Copyright (c) 2026 1837620622
 
-中文
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-1. 本声明适用于作者依法拥有权利的原创接单回复、报价、谈判技巧、指令、资料及相关程序。第三方材料的权利及适用许可证不受影响。
-2. 作者保留全部权利。除作者本人及经作者明确书面授权的主体外，不授予任何使用、复制、修改、再分发、转授权、商业利用、自动化批量采集或模型训练的许可。法律强制规定及 GitHub 服务条款明确允许的权利不受本声明限制。
-3. 作者可在自己的任意计算机、设备、软件或 AI 工具中安装、下载、备份、运行、更新及修改本技能，也可使用经本人授权、仅代表本人工作的技术工具。不设置设备绑定或额外的软件使用限制。
-4. 本声明适用于自生效日期起发布的版本；此前已依据 MIT 或其他有效许可获得的材料，仍依照其原许可所授予的权利处理，不追溯撤销已有效授予的许可。
-5. 公开仓库的可见性及平台允许的浏览、Fork 等操作受 GitHub 服务条款约束。本声明不构成技术访问控制，不保证能够阻止复制或下载。
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-English
-
-1. This notice applies to original client-response, quotation and negotiation techniques, instructions, materials and related code to the extent owned by the author. Third-party materials remain subject to their respective rights and licences.
-2. The author reserves all rights. No licence is granted for use, copying, modification, redistribution, sublicensing, commercial exploitation, automated bulk collection or model training by anyone other than the author or a party expressly authorised in writing by the author, except to the extent permitted or required by applicable law and GitHub's terms of service.
-3. The author may install, download, back up, run, update and modify this skill on any of the author's computers, devices, software or AI tools, including authorised tools acting solely on the author's behalf. No device binding or additional software-use restriction is imposed.
-4. This notice applies to versions released on or after its effective date. Rights validly granted under the previous MIT licence or another valid licence remain governed by that licence; this notice does not retroactively revoke those grants.
-5. Public repository visibility and platform-permitted viewing and forking are governed by GitHub's terms of service. This notice is not a technical access control and does not guarantee prevention of copying or downloading.
-
-The above statement is a declaration of the author's intended licensing terms and is subject to applicable law and platform terms.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
